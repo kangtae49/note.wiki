@@ -10,7 +10,7 @@ mysql_secure_installation
 ```
 
 ```
-mysql --user=root mysql
+mysql -u root mysql
 ```
 ### 사용자생성(모든권한)
 ```
