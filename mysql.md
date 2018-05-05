@@ -1,5 +1,10 @@
-# ubuntu 
+# ubuntu mysql install 
 ```bash
-apt-get update
-apt-get install -y mysql-server
+sudo apt-get update
+sudo apt-get install mysql-server
+service mysql start
+```
+# password 
+```bash
+mysql_secure_installation
 ```
