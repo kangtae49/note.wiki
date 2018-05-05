@@ -27,3 +27,10 @@ GRANT ALL PRIVILEGES ON 디비.* to '사용자'@'localhost';
 ```
 CREATE DATABASE 디비명;
 ```
+
+### 원격 허용
+```
+vi /etc/mysql/mysql.conf.d/mysqld.cnf
+
+bind-address            = 0.0.0.0
+```
