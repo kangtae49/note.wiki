@@ -23,3 +23,7 @@ GRANT ALL PRIVILEGES ON *.* TO '사용자'@'%';
 GRANT ALL PRIVILEGES ON 디비.* to '사용자'@'localhost';
 
 ```
+### db생성
+```
+CREATE DATABASE 디비명;
+```
