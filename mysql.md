@@ -17,3 +17,9 @@ mysql --user=root mysql
 CREATE USER '사용자'@'%' IDENTIFIED BY '패스워드';
 GRANT ALL PRIVILEGES ON *.* TO '사용자'@'%';
 ```
+
+# 특정 DB & 로컬에서만 접근
+```
+GRANT ALL PRIVILEGES ON 디비.* to '사용자'@'localhost';
+
+```
