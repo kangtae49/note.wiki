@@ -8,3 +8,12 @@ service mysql start
 ```bash
 mysql_secure_installation
 ```
+
+```
+mysql --user=root mysql
+```
+# 사용자생성(모든권한)
+```
+CREATE USER '사용자'@'%' IDENTIFIED BY '패스워드';
+GRANT ALL PRIVILEGES ON *.* TO '사용자'@'%';
+```
