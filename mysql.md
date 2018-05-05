@@ -33,4 +33,6 @@ CREATE DATABASE 디비명;
 vi /etc/mysql/mysql.conf.d/mysqld.cnf
 
 bind-address            = 0.0.0.0
+
+service mysql restart
 ```
