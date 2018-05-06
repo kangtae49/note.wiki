@@ -36,3 +36,13 @@ bind-address            = 0.0.0.0
 
 service mysql restart
 ```
+
+
+### mysql 제거
+```
+sudo apt-get remove --purge mysql-server mysql-client mysql-common
+sudo apt-get autoremove
+sudo apt-get autoclean
+sudo rm -rf /var/lib/mysql
+sudo rm -rf /etc/mysql
+```
