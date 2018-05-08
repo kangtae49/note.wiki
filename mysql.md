@@ -28,12 +28,21 @@ GRANT ALL PRIVILEGES ON 디비.* to '사용자'@'localhost';
 CREATE DATABASE 디비명;
 ```
 
-### 원격 허용
+### 설정
 ```
 vi /etc/mysql/mysql.conf.d/mysqld.cnf
 
+[mysqld]
+# utf-8
+collation-server = utf8_unicode_ci
+character-set-server = utf8
+skip-character-set-client-handshake
+# 원격 허용
 bind-address            = 0.0.0.0
 
+```
+### 재시작
+```
 service mysql restart
 ```
 
