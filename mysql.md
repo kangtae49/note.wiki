@@ -37,7 +37,7 @@ vi /etc/mysql/mysql.conf.d/mysqld.cnf
 
 [mysqld]
 # utf-8
-collation-server = utf8_unicode_ci
+collation-server = utf8_general_ci
 character-set-server = utf8
 skip-character-set-client-handshake
 # 원격 허용
@@ -57,4 +57,8 @@ sudo apt-get autoremove
 sudo apt-get autoclean
 sudo rm -rf /var/lib/mysql
 sudo rm -rf /etc/mysql
+```
+
+```
+jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=utf8
 ```
