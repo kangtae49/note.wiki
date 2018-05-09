@@ -28,7 +28,9 @@ GRANT ALL PRIVILEGES ON 디비.* to '사용자'@'localhost';
 CREATE DATABASE 디비명;
 
 # 기존 DB charset 변경
-ALTER DATABASE [DB명] DEFAULT CHARACTER SET utf8;
+ALTER DATABASE your_database_name CHARACTER SET utf8 COLLATE utf8_general_ci;
+# 기존 테이블
+ALTER TABLE your_table_name CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
 ```
 
 ### 설정
