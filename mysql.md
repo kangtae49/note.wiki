@@ -26,6 +26,9 @@ GRANT ALL PRIVILEGES ON 디비.* to '사용자'@'localhost';
 ### db생성
 ```
 CREATE DATABASE 디비명;
+
+# 기존 DB charset 변경
+ALTER DATABASE [DB명] DEFAULT CHARACTER SET utf8;
 ```
 
 ### 설정
