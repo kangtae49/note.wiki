@@ -53,7 +53,7 @@ public class MyWebApplicationInitializer implements WebApplicationInitializer {
         XmlWebApplicationContext appContext = new XmlWebApplicationContext();
         appContext.setConfigLocation("/WEB-INF/spring/appServlet/servlet-context.xml");
 
-        ServletRegistration.Dynamic registration = servletContext.addServlet("dispatcher", new DispatcherServlet(appContext));
+        ServletRegistration.Dynamic registration = servletContext.addServlet("appServlet", new DispatcherServlet(appContext));
         registration.setLoadOnStartup(1);
         registration.addMapping("/");
 		
