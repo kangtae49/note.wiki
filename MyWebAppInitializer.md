@@ -1,11 +1,10 @@
 ```java
-package xxx;
+package com.kt.mail.config;
 
 import javax.servlet.FilterRegistration;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRegistration;
-
 
 import org.springframework.web.context.ContextLoaderListener;
 import org.springframework.web.context.WebApplicationContext;
@@ -19,12 +18,6 @@ import org.springframework.web.servlet.support.AbstractDispatcherServletInitiali
 
 public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 
-	@Override
-	protected WebApplicationContext createRootApplicationContext() {
-		return null;
-	}
-
-	
 	@Override
 	public void onStartup(ServletContext servletContext) throws ServletException {
 		XmlWebApplicationContext rootContext = new XmlWebApplicationContext();
@@ -49,22 +42,24 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 		characterEncodingFilter.addMappingForUrlPatterns(null, true, "/*");
 	}
 
+	@Override
+	protected WebApplicationContext createRootApplicationContext() {
+		return null;
+	}
+
 
 	@Override
 	protected WebApplicationContext createServletApplicationContext() {
-        XmlWebApplicationContext cxt = new XmlWebApplicationContext();
-        cxt.setConfigLocation("/WEB-INF/spring/appServlet/servlet-context.xml");
-        return cxt;
+		return null;
 	}
 
-	
+
 	@Override
 	protected String[] getServletMappings() {
-		return new String[] { "/" };
+		return null;
 	}
 	
 }
-
 
 ```
 
