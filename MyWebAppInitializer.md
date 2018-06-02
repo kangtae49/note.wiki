@@ -20,7 +20,7 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 
 	@Override
 	public void onStartup(ServletContext servletContext) throws ServletException {
-		XmlWebApplicationContext rootContext = new XmlWebApplicationContext();
+				XmlWebApplicationContext rootContext = new XmlWebApplicationContext();
 		rootContext.setConfigLocations(
 				"/WEB-INF/spring/root-context.xml",
 				"/WEB-INF/spring/security.xml"
@@ -30,11 +30,10 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 		FilterRegistration.Dynamic springSecurityFilterChain = servletContext.addFilter("springSecurityFilterChain", new DelegatingFilterProxy());
 		springSecurityFilterChain.addMappingForUrlPatterns(null, true, "/*");
 		
-		XmlWebApplicationContext appContext = new XmlWebApplicationContext();
-		appContext.setConfigLocation("/WEB-INF/spring/appServlet/servlet-context.xml");
-		ServletRegistration.Dynamic registration = servletContext.addServlet("appServlet", new DispatcherServlet(appContext));
+		ServletRegistration.Dynamic registration = servletContext.addServlet("appServlet", new DispatcherServlet(rootContext));
 		registration.setLoadOnStartup(1);
 		registration.addMapping("/");
+		registration.setInitParameter("contextConfigLocation", "/WEB-INF/spring/appServlet/servlet-context.xml");
 		
 		FilterRegistration.Dynamic characterEncodingFilter = servletContext.addFilter("encodingFilter", new CharacterEncodingFilter());
 		characterEncodingFilter.setInitParameter("encoding", "UTF-8");
