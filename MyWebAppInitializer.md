@@ -8,7 +8,6 @@ import javax.servlet.ServletRegistration;
 
 import org.springframework.web.context.ContextLoaderListener;
 import org.springframework.web.context.WebApplicationContext;
-import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
 import org.springframework.web.context.support.XmlWebApplicationContext;
 import org.springframework.web.filter.CharacterEncodingFilter;
 import org.springframework.web.filter.DelegatingFilterProxy;
@@ -21,34 +20,31 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 
 	@Override
 	public void onStartup(ServletContext servletContext) throws ServletException {
+		System.out.println("onStartup");
 		startup(servletContext);
 	}
 	
 	private void startup(ServletContext servletContext) {
-		
-		XmlWebApplicationContext rootContext = new XmlWebApplicationContext();
-		rootContext.setConfigLocations(
-				"/WEB-INF/spring/root-context.xml",
-				"/WEB-INF/spring/security.xml"
-				);
-		servletContext.addListener(new ContextLoaderListener(rootContext));
-		
-		FilterRegistration.Dynamic springSecurityFilterChain = servletContext.addFilter("springSecurityFilterChain", new DelegatingFilterProxy());
-		springSecurityFilterChain.addMappingForUrlPatterns(null, true, "/*");
-		
-		XmlWebApplicationContext dispatcherContext = new XmlWebApplicationContext();
-        dispatcherContext.setConfigLocation("/WEB-INF/spring/appServlet/servlet-context.xml");
+		XmlWebApplicationContext appContext = new XmlWebApplicationContext();
+		appContext.setConfigLocations(
+			"/WEB-INF/spring/root-context.xml",
+			"/WEB-INF/spring/security.xml",
+			"/WEB-INF/spring/appServlet/servlet-context.xml"
+		);
 
-        ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher", new DispatcherServlet(dispatcherContext));
+		servletContext.addListener(new ContextLoaderListener(appContext));
+        
+        FilterRegistration.Dynamic springSecurityFilterChain = servletContext.addFilter("springSecurityFilterChain", new DelegatingFilterProxy());
+		springSecurityFilterChain.addMappingForUrlPatterns(null, false, "/*");
+		
+        ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher",  new DispatcherServlet(appContext));
         dispatcher.setLoadOnStartup(1);
         dispatcher.addMapping("/");
-		
-		
+        
 		FilterRegistration.Dynamic encodingFilter = servletContext.addFilter("encodingFilter", new CharacterEncodingFilter());
 		encodingFilter.setInitParameter("encoding", "UTF-8");
 		encodingFilter.setInitParameter("forceEncoding", "true");
 		encodingFilter.addMappingForUrlPatterns(null, true, "/*");
-
 		
 	}
 
@@ -60,15 +56,13 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 
 	@Override
 	protected WebApplicationContext createServletApplicationContext() {
-		XmlWebApplicationContext servletContext = new XmlWebApplicationContext();
-		servletContext.setConfigLocation("/WEB-INF/spring/appServlet/servlet-context.xml");
-		return servletContext;
+		return null;
 	}
 
 
 	@Override
 	protected String[] getServletMappings() {
-		return new String[] { "/" };
+		return null;
 	}
 	
 }
