@@ -14,8 +14,6 @@ import org.springframework.web.filter.DelegatingFilterProxy;
 import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.servlet.support.AbstractDispatcherServletInitializer;
 
-
-
 public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 
 	@Override
@@ -23,29 +21,29 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 		System.out.println("onStartup");
 		startup(servletContext);
 	}
-	
+
 	private void startup(ServletContext servletContext) {
 		XmlWebApplicationContext appContext = new XmlWebApplicationContext();
-		appContext.setConfigLocations(
-			"/WEB-INF/spring/root-context.xml",
-			"/WEB-INF/spring/security.xml",
-			"/WEB-INF/spring/appServlet/servlet-context.xml"
-		);
+		appContext.setConfigLocations("/WEB-INF/spring/root-context.xml", "/WEB-INF/spring/security.xml",
+				"/WEB-INF/spring/appServlet/servlet-context.xml");
 
 		servletContext.addListener(new ContextLoaderListener(appContext));
-        
-        FilterRegistration.Dynamic springSecurityFilterChain = servletContext.addFilter("springSecurityFilterChain", new DelegatingFilterProxy());
+
+		FilterRegistration.Dynamic springSecurityFilterChain = servletContext.addFilter("springSecurityFilterChain",
+				new DelegatingFilterProxy());
 		springSecurityFilterChain.addMappingForUrlPatterns(null, false, "/*");
-		
-        ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher",  new DispatcherServlet(appContext));
-        dispatcher.setLoadOnStartup(1);
-        dispatcher.addMapping("/");
-        
-		FilterRegistration.Dynamic encodingFilter = servletContext.addFilter("encodingFilter", new CharacterEncodingFilter());
+
+		ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher",
+				new DispatcherServlet(appContext));
+		dispatcher.setLoadOnStartup(1);
+		dispatcher.addMapping("/");
+
+		FilterRegistration.Dynamic encodingFilter = servletContext.addFilter("encodingFilter",
+				new CharacterEncodingFilter());
 		encodingFilter.setInitParameter("encoding", "UTF-8");
 		encodingFilter.setInitParameter("forceEncoding", "true");
 		encodingFilter.addMappingForUrlPatterns(null, true, "/*");
-		
+
 	}
 
 	@Override
@@ -53,18 +51,16 @@ public class MyWebAppInitializer extends AbstractDispatcherServletInitializer {
 		return null;
 	}
 
-
 	@Override
 	protected WebApplicationContext createServletApplicationContext() {
 		return null;
 	}
 
-
 	@Override
 	protected String[] getServletMappings() {
 		return null;
 	}
-	
+
 }
 
 ```
