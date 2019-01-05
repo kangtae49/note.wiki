@@ -46,3 +46,6 @@ END
 GO
 ```
 
+```
+SELECT IndividualDate FROM DateRange('d', '11/01/2012', '11/10/2012')
+```
