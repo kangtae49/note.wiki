@@ -1,4 +1,3 @@
-# log4jdbc-log4j2
 [http://log4jdbc.brunorozendo.com/](http://log4jdbc.brunorozendo.com/)
 
 ## pom.xml
