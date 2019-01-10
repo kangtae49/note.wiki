@@ -1,4 +1,7 @@
-# pom.xml
+# log4jdbc-log4j2
+[http://log4jdbc.brunorozendo.com/](http://log4jdbc.brunorozendo.com/)
+
+## pom.xml
 ```
 <dependency>
     <groupId>org.bgee.log4jdbc-log4j2</groupId>
@@ -6,16 +9,16 @@
     <version>1.16</version>
 </dependency>
 ```
-# xx.properties
+## xx.properties
 ```
 jdbc.driverClassName=net.sf.log4jdbc.sql.jdbcapi.DriverSpy
 jdbc.url=jdbc:log4jdbc:sqlserver://localhost:1433;databaseName=dbName
 ```
-# log4jdbc.log4j2.properties
+## log4jdbc.log4j2.properties
 ```
 log4jdbc.spylogdelegator.name=net.sf.log4jdbc.log.slf4j.Slf4jSpyLogDelegator
 ```
-# log4j.xml
+## log4j.xml
 ```
 	<logger name="jdbc.sqltiming" additivity="false">
 		<level value="debug" />
