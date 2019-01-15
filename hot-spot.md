@@ -11,4 +11,8 @@
 -javaagent:D:\src\spring\springloaded-1.2.5.RELEASE.jar -noverify
 ```
 
+### reloadable="false"
+```
+<Context docBase="myprj" path="/" reloadable="false" source="org.eclipse.jst.jee.server:myprj"/></Host>
+```
 디버그모드로실행
