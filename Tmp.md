@@ -8,3 +8,18 @@ server:
       active:
       - default
 ```
+## application-default.yml
+```
+server
+  port: 1111
+spring
+  profiles: default
+  datasource:
+    hikari
+      dev
+        jdbc-url:
+        username:
+        password:
+        driver-class-name:
+    
+```
