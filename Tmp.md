@@ -23,3 +23,6 @@ spring
         driver-class-name:
     
 ```
+```
+-Djasypy.encryptor.password=
+```
