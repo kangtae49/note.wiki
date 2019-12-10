@@ -1,0 +1,8 @@
+## application.yml
+server:
+  servlet:
+    context-path: /
+  spring:
+    profiles:
+      active:
+      - default
