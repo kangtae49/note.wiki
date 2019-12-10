@@ -1,4 +1,5 @@
 ## application.yml
+```
 server:
   servlet:
     context-path: /
@@ -6,3 +7,4 @@ server:
     profiles:
       active:
       - default
+```
