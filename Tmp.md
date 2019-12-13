@@ -25,4 +25,7 @@ spring
 ```
 ```
 -Djasypy.encryptor.password=
+@EnableEncryptableProperties
+
+
 ```
