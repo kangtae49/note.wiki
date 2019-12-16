@@ -29,3 +29,10 @@ spring
 
 
 ```
+```
+UserService implementation UserDetailService
+
+loadUserByUsername
+
+return new User
+```
