@@ -36,3 +36,8 @@ loadUserByUsername
 
 return new User
 ```
+```
+EnableWebSecurity
+SpringSecurityConfig extends WebSecurityConfigurerAdapter
+configure HttpSecurity
+```
