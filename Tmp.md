@@ -39,5 +39,24 @@ return new User
 ```
 EnableWebSecurity
 SpringSecurityConfig extends WebSecurityConfigurerAdapter
+configure WebSecurity
+  web.ignoring antMatchers /static/**
+
 configure HttpSecurity
+  http.cors().and()
+  .authorizeRequests
+  .anyRequest authenticated
+  .and
+  .formLogin
+    .loginPage
+    .defaultSuccessUrl
+    .permitAll
+    .and
+  .logout
+    .logoutUrl
+
+configure AuthenticationManagerBuilder
+  auth.userDetailService(userServicr).passwordEncoder(passwordEncoder())
+
+BCryptPasswordEncoder
 ```
