@@ -9,7 +9,7 @@ python -m venv venv
 # powershell 관리자권한 Y
 > Set-ExecutionPolicy RemoteSigned
 
-venv/Activate.ps1
+venv\Scripts\Activate.ps1
 
 (venv)> python -m pip install --upgrade pip
 ```
