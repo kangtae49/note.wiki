@@ -23,13 +23,14 @@ f2 :: [Integer]
 f2 = do
     x <- [1,2,3]
     y <- [4,5,6]
+    () <- trace ("(x,y: " ++ show x ++ "," ++ show y ++ ")") (return ())
     return (x + y)  -- [5,6,7,6,7,8,7,8,9]
 
 f3 :: Maybe Integer
 f3 = do
     x  <- Just 3
     y  <- Just 8
-    () <- trace ("x,y: " ++ show x ++ show y) (return ())
+    () <- trace ("(x,y: " ++ show x ++ "," ++ show y ++ ")") (return ())
     return (x + y)  -- Just 11
 
 
