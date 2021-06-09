@@ -21,14 +21,10 @@ choco install microsoft-windows-terminal
 ```
 ## terminal 바탕화면 드래그
 
-## wsl2
-### termianl (admin)
-```
-dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
-```
 ### ubuntu (store)
 
+## wsl2
 ### termianl (admin)
-```
-dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
-```
+- https://docs.microsoft.com/ko-kr/windows/wsl/install-win10
+
+
