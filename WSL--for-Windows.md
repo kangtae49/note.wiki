@@ -22,8 +22,13 @@ choco install microsoft-windows-terminal
 ## terminal 바탕화면 드래그
 
 ## wsl2
-```
 ### termianl (admin)
-dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 ```
 ### ubuntu (store)
+
+### termianl (admin)
+```
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
