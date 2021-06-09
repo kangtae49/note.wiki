@@ -36,12 +36,19 @@ sudo apt install zsh
 ### oh my zsh
 ### settings.json
 ```
-            {
-                "guid": "{07b52e3e-de2c-5db4-bd2d-ba144ed6c273}",
-                "hidden": false,
-                "name": "Ubuntu-20.04",
-                "source": "Windows.Terminal.Wsl",
-                "colorScheme": "Solarized Dark"
-            }
+    "profiles": 
+    {
+        "defaults": {
+            "colorScheme": "Monokai Night",
+            "fontFace": "MesloLGS NF"
+        },
 ```
+### terminal splash - Monokai Night
+
+### powerlevel10k
+- font 설치 
+- ~/.zshrc 설정
+'''ZSH_THEME="powerlevel10k/powerlevel10k"'''
+- vscode font-family  MesloLGS NF 추가
+
 
