@@ -51,4 +51,19 @@ sudo apt install zsh
 '''ZSH_THEME="powerlevel10k/powerlevel10k"'''
 - vscode font-family  MesloLGS NF 추가
 
-
+### 
+```
+Rainbow
+Unicode
+24-hour format
+Angled
+Sharp
+Flat
+One Line
+Compact
+Many icons
+Concise
+No
+3
+y
+```
