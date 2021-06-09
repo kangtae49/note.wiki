@@ -24,7 +24,6 @@ choco install microsoft-windows-terminal
 ### ubuntu (store)
 
 ## wsl2
-### termianl (admin)
 - https://docs.microsoft.com/ko-kr/windows/wsl/install-win10
 
 
