@@ -26,4 +26,22 @@ choco install microsoft-windows-terminal
 ## wsl2
 - https://docs.microsoft.com/ko-kr/windows/wsl/install-win10
 
+## terminal settings.json default 변경
+
+## oh my zsh (ubuntu 에서 설치)
+### zsh
+```
+sudo apt install zsh
+```
+### oh my zsh
+### settings.json
+```
+            {
+                "guid": "{07b52e3e-de2c-5db4-bd2d-ba144ed6c273}",
+                "hidden": false,
+                "name": "Ubuntu-20.04",
+                "source": "Windows.Terminal.Wsl",
+                "colorScheme": "Solarized Dark"
+            }
+```
 
