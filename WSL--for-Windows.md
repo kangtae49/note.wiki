@@ -39,7 +39,7 @@ sudo apt install zsh
     "profiles": 
     {
         "defaults": {
-            "colorScheme": "Monokai Night",
+            "colorScheme": "VSCode",
             "fontFace": "MesloLGS NF"
         },
 ```
