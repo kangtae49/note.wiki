@@ -79,3 +79,7 @@ y
     "terminal.integrated.automationShell.windows": "C:\\Windows\\System32\\wsl.exe"
 }
 ```
+## resetting
+```
+p10k configure
+```
