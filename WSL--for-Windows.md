@@ -67,3 +67,12 @@ No
 3
 y
 ```
+## vscode setting
+- shell Windows settings.json
+```
+{
+    "workbench.iconTheme": "material-icon-theme",
+    "editor.fontFamily": "MesloLGS NF,Consolas, 'Courier New', monospace",
+    "terminal.integrated.automationShell.windows": "C:\\Windows\\System32\\wsl.exe"
+}
+```
