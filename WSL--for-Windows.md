@@ -48,7 +48,10 @@ sudo apt install zsh
 ### powerlevel10k
 - font 설치 
 - ~/.zshrc 설정
-'''ZSH_THEME="powerlevel10k/powerlevel10k"'''
+'''
+ZSH_THEME="powerlevel10k/powerlevel10k"
+LS_COLORS="ow=01;36;40" && export LS_COLORS
+'''
 - vscode font-family  MesloLGS NF 추가
 
 ### 
