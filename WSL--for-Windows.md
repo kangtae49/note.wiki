@@ -25,6 +25,9 @@ choco install microsoft-windows-terminal
 
 ## wsl2
 - https://docs.microsoft.com/ko-kr/windows/wsl/install-win10
+```
+wsl --set-version Ubuntu-xx.xx 2
+```
 
 ## terminal settings.json default 변경
 
